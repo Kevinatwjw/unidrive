@@ -1,0 +1,7 @@
+model:
+  num_queries: 16
+
+trainer:
+  val_max_batches: 20
+  render_max_distance: 80.0
+  render_max_gaussians: 2000000

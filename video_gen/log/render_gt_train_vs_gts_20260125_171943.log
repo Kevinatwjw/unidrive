@@ -1,0 +1,943 @@
+2026-01-25 17:19:43,974 - INFO - === Rendering Experiment Started ===
+2026-01-25 17:19:43,974 - INFO - Command Args: Namespace(index_list=None, dataset_path='./data/nuscenes/', occ_path='./data/gts', layout_path='./data/bev_layout/2hz_200_200_16/train', render_path='./data/results/video/render_maps_2Hz_mini_2', vis=True, log_dir='./log', data_mode='gt', train_pkl_path='./data/nuscenes_mini_infos_temporal_train_scene_v2.pkl', split='train')
+2026-01-25 17:19:43,974 - INFO - OCC Input Source: ./data/gts
+2026-01-25 17:19:43,974 - INFO - Layout Input Source: ./data/bev_layout/2hz_200_200_16/train
+2026-01-25 17:19:43,974 - INFO - Output Render Path: ./data/results/video/render_maps_2Hz_mini_2
+2026-01-25 17:19:43,974 - INFO - =====================================
+2026-01-25 17:19:44,033 - INFO - ==================== Processing Token: ca9a282c9e77460f8360f564131a8af5 ====================
+2026-01-25 17:19:44,256 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:44,300 - INFO - [token=ca9a282c9e77460f8360f564131a8af5 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:44,300 - INFO - [token=ca9a282c9e77460f8360f564131a8af5 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:44,797 - ERROR - Error processing index 0: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:44,798 - INFO - ==================== Processing Token: 39586f9d59004284a7114a68825e8eec ====================
+2026-01-25 17:19:44,847 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:44,850 - INFO - [token=39586f9d59004284a7114a68825e8eec cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:44,850 - INFO - [token=39586f9d59004284a7114a68825e8eec cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:44,852 - ERROR - Error processing index 1: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:44,853 - INFO - ==================== Processing Token: 356d81f38dd9473ba590f39e266f54e5 ====================
+2026-01-25 17:19:44,897 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:44,900 - INFO - [token=356d81f38dd9473ba590f39e266f54e5 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:44,900 - INFO - [token=356d81f38dd9473ba590f39e266f54e5 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:44,903 - ERROR - Error processing index 2: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:44,903 - INFO - ==================== Processing Token: e0845f5322254dafadbbed75aaa07969 ====================
+2026-01-25 17:19:44,947 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:44,949 - INFO - [token=e0845f5322254dafadbbed75aaa07969 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:44,949 - INFO - [token=e0845f5322254dafadbbed75aaa07969 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:44,951 - ERROR - Error processing index 3: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:44,951 - INFO - ==================== Processing Token: c923fe08b2ff4e27975d2bf30934383b ====================
+2026-01-25 17:19:44,995 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:44,997 - INFO - [token=c923fe08b2ff4e27975d2bf30934383b cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:44,997 - INFO - [token=c923fe08b2ff4e27975d2bf30934383b cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:44,999 - ERROR - Error processing index 4: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:44,999 - INFO - ==================== Processing Token: f1e3d9d08f044c439ce86a2d6fcca57b ====================
+2026-01-25 17:19:45,040 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,043 - INFO - [token=f1e3d9d08f044c439ce86a2d6fcca57b cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,043 - INFO - [token=f1e3d9d08f044c439ce86a2d6fcca57b cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,045 - ERROR - Error processing index 5: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,045 - INFO - ==================== Processing Token: 4f545737bf3347fbbc9af60b0be9a963 ====================
+2026-01-25 17:19:45,089 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,091 - INFO - [token=4f545737bf3347fbbc9af60b0be9a963 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,091 - INFO - [token=4f545737bf3347fbbc9af60b0be9a963 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,094 - ERROR - Error processing index 6: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,094 - INFO - ==================== Processing Token: 7626dde27d604ac28a0240bdd54eba7a ====================
+2026-01-25 17:19:45,137 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,139 - INFO - [token=7626dde27d604ac28a0240bdd54eba7a cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,140 - INFO - [token=7626dde27d604ac28a0240bdd54eba7a cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,142 - ERROR - Error processing index 7: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,142 - INFO - ==================== Processing Token: be99ffc878b24aca8956bbb4e0f97d0c ====================
+2026-01-25 17:19:45,188 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,189 - INFO - [token=be99ffc878b24aca8956bbb4e0f97d0c cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,190 - INFO - [token=be99ffc878b24aca8956bbb4e0f97d0c cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,192 - ERROR - Error processing index 8: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,192 - INFO - ==================== Processing Token: 9813c23a5f1448b09bb7910fea9baf20 ====================
+2026-01-25 17:19:45,237 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,239 - INFO - [token=9813c23a5f1448b09bb7910fea9baf20 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,239 - INFO - [token=9813c23a5f1448b09bb7910fea9baf20 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,242 - ERROR - Error processing index 9: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,242 - INFO - ==================== Processing Token: 023c4df2d451409881d8e6ea82f14704 ====================
+2026-01-25 17:19:45,287 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,289 - INFO - [token=023c4df2d451409881d8e6ea82f14704 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,289 - INFO - [token=023c4df2d451409881d8e6ea82f14704 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,291 - ERROR - Error processing index 10: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,291 - INFO - ==================== Processing Token: c235638ed66145988d17f9d0601923f2 ====================
+2026-01-25 17:19:45,337 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,339 - INFO - [token=c235638ed66145988d17f9d0601923f2 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,339 - INFO - [token=c235638ed66145988d17f9d0601923f2 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,342 - ERROR - Error processing index 11: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,342 - INFO - ==================== Processing Token: bc3c8a953f6b4dcdb77b521d89f3d9d5 ====================
+2026-01-25 17:19:45,390 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,392 - INFO - [token=bc3c8a953f6b4dcdb77b521d89f3d9d5 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,393 - INFO - [token=bc3c8a953f6b4dcdb77b521d89f3d9d5 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,395 - ERROR - Error processing index 12: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,395 - INFO - ==================== Processing Token: 1e3d79dae62742a0ad64c91679863358 ====================
+2026-01-25 17:19:45,443 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,445 - INFO - [token=1e3d79dae62742a0ad64c91679863358 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,445 - INFO - [token=1e3d79dae62742a0ad64c91679863358 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,448 - ERROR - Error processing index 13: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,448 - INFO - ==================== Processing Token: 2afb9d32310e4546a71cbe432911eca2 ====================
+2026-01-25 17:19:45,497 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,499 - INFO - [token=2afb9d32310e4546a71cbe432911eca2 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,499 - INFO - [token=2afb9d32310e4546a71cbe432911eca2 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,502 - ERROR - Error processing index 14: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,502 - INFO - ==================== Processing Token: cd21dbfc3bd749c7b10a5c42562e0c42 ====================
+2026-01-25 17:19:45,551 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,553 - INFO - [token=cd21dbfc3bd749c7b10a5c42562e0c42 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,554 - INFO - [token=cd21dbfc3bd749c7b10a5c42562e0c42 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,555 - ERROR - Error processing index 15: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,556 - INFO - ==================== Processing Token: 88449a5cb1644a199c1c11f6ac034867 ====================
+2026-01-25 17:19:45,603 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,605 - INFO - [token=88449a5cb1644a199c1c11f6ac034867 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,605 - INFO - [token=88449a5cb1644a199c1c11f6ac034867 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,608 - ERROR - Error processing index 16: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,608 - INFO - ==================== Processing Token: 2ff86dc19c4644a1a88ce5ba848f56e5 ====================
+2026-01-25 17:19:45,655 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,658 - INFO - [token=2ff86dc19c4644a1a88ce5ba848f56e5 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,658 - INFO - [token=2ff86dc19c4644a1a88ce5ba848f56e5 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,660 - ERROR - Error processing index 17: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,660 - INFO - ==================== Processing Token: bf2938e43c6f487497cda76b51bfc406 ====================
+2026-01-25 17:19:45,707 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,709 - INFO - [token=bf2938e43c6f487497cda76b51bfc406 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,710 - INFO - [token=bf2938e43c6f487497cda76b51bfc406 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,712 - ERROR - Error processing index 18: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,712 - INFO - ==================== Processing Token: b26e791522294bec90f86fd72226e35c ====================
+2026-01-25 17:19:45,759 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,761 - INFO - [token=b26e791522294bec90f86fd72226e35c cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,761 - INFO - [token=b26e791522294bec90f86fd72226e35c cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,763 - ERROR - Error processing index 19: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,764 - INFO - ==================== Processing Token: c844bf5a9f2243ff8f4bf2c85fe218ff ====================
+2026-01-25 17:19:45,812 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,814 - INFO - [token=c844bf5a9f2243ff8f4bf2c85fe218ff cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,814 - INFO - [token=c844bf5a9f2243ff8f4bf2c85fe218ff cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,816 - ERROR - Error processing index 20: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,816 - INFO - ==================== Processing Token: fedfb3a6cb804635a0f47143f9ca8d6f ====================
+2026-01-25 17:19:45,864 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,866 - INFO - [token=fedfb3a6cb804635a0f47143f9ca8d6f cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,867 - INFO - [token=fedfb3a6cb804635a0f47143f9ca8d6f cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,868 - ERROR - Error processing index 21: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,869 - INFO - ==================== Processing Token: 965f6af5a92449348409029a5f048a38 ====================
+2026-01-25 17:19:45,917 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,919 - INFO - [token=965f6af5a92449348409029a5f048a38 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,919 - INFO - [token=965f6af5a92449348409029a5f048a38 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,922 - ERROR - Error processing index 22: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,922 - INFO - ==================== Processing Token: 4711bcd34644420da8bc77163431888e ====================
+2026-01-25 17:19:45,969 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:45,971 - INFO - [token=4711bcd34644420da8bc77163431888e cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:45,971 - INFO - [token=4711bcd34644420da8bc77163431888e cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:45,973 - ERROR - Error processing index 23: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:45,974 - INFO - ==================== Processing Token: a34fabc7aa674713b71f98ec541eb2d4 ====================
+2026-01-25 17:19:46,022 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,024 - INFO - [token=a34fabc7aa674713b71f98ec541eb2d4 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,025 - INFO - [token=a34fabc7aa674713b71f98ec541eb2d4 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,027 - ERROR - Error processing index 24: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,028 - INFO - ==================== Processing Token: c78067571d104caba7c568a847d56971 ====================
+2026-01-25 17:19:46,077 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,079 - INFO - [token=c78067571d104caba7c568a847d56971 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,079 - INFO - [token=c78067571d104caba7c568a847d56971 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,082 - ERROR - Error processing index 25: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,082 - INFO - ==================== Processing Token: 4246e57f018745c9b2bc68feb3d71b58 ====================
+2026-01-25 17:19:46,134 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,138 - INFO - [token=4246e57f018745c9b2bc68feb3d71b58 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,138 - INFO - [token=4246e57f018745c9b2bc68feb3d71b58 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,140 - ERROR - Error processing index 26: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,140 - INFO - ==================== Processing Token: a7acb150914b40bdad9a2dc4e657cbf9 ====================
+2026-01-25 17:19:46,204 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,206 - INFO - [token=a7acb150914b40bdad9a2dc4e657cbf9 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,206 - INFO - [token=a7acb150914b40bdad9a2dc4e657cbf9 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,208 - ERROR - Error processing index 27: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,209 - INFO - ==================== Processing Token: 0cd661df01aa40c3bb3a773ba86f753a ====================
+2026-01-25 17:19:46,261 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,263 - INFO - [token=0cd661df01aa40c3bb3a773ba86f753a cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,263 - INFO - [token=0cd661df01aa40c3bb3a773ba86f753a cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,265 - ERROR - Error processing index 28: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,266 - INFO - ==================== Processing Token: 378a3a3e9af346308ab9dff8ced46d9c ====================
+2026-01-25 17:19:46,313 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,315 - INFO - [token=378a3a3e9af346308ab9dff8ced46d9c cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,315 - INFO - [token=378a3a3e9af346308ab9dff8ced46d9c cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,318 - ERROR - Error processing index 29: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,318 - INFO - ==================== Processing Token: eef55c3b48f34d949959b45130ee293a ====================
+2026-01-25 17:19:46,365 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,367 - INFO - [token=eef55c3b48f34d949959b45130ee293a cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,367 - INFO - [token=eef55c3b48f34d949959b45130ee293a cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,369 - ERROR - Error processing index 30: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,370 - INFO - ==================== Processing Token: 5fda58ee3ae44ab9b4bbac7a2de66c27 ====================
+2026-01-25 17:19:46,418 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,421 - INFO - [token=5fda58ee3ae44ab9b4bbac7a2de66c27 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,421 - INFO - [token=5fda58ee3ae44ab9b4bbac7a2de66c27 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,424 - ERROR - Error processing index 31: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,424 - INFO - ==================== Processing Token: 919e3c4cec934168a3152077a9adcbea ====================
+2026-01-25 17:19:46,475 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,478 - INFO - [token=919e3c4cec934168a3152077a9adcbea cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,478 - INFO - [token=919e3c4cec934168a3152077a9adcbea cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,480 - ERROR - Error processing index 32: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,480 - INFO - ==================== Processing Token: b73152cab88f49d9ba195da81fde1809 ====================
+2026-01-25 17:19:46,528 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,530 - INFO - [token=b73152cab88f49d9ba195da81fde1809 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,530 - INFO - [token=b73152cab88f49d9ba195da81fde1809 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,533 - ERROR - Error processing index 33: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,533 - INFO - ==================== Processing Token: 6aa6fa91e0d1492e812eb7e57c47df6e ====================
+2026-01-25 17:19:46,578 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,580 - INFO - [token=6aa6fa91e0d1492e812eb7e57c47df6e cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,581 - INFO - [token=6aa6fa91e0d1492e812eb7e57c47df6e cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,583 - ERROR - Error processing index 34: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,583 - INFO - ==================== Processing Token: aa581aac963a4fad848ac11fe66e8637 ====================
+2026-01-25 17:19:46,628 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,630 - INFO - [token=aa581aac963a4fad848ac11fe66e8637 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,630 - INFO - [token=aa581aac963a4fad848ac11fe66e8637 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,632 - ERROR - Error processing index 35: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,633 - INFO - ==================== Processing Token: 67e5f88901214f3aa03d68e028185e22 ====================
+2026-01-25 17:19:46,680 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,682 - INFO - [token=67e5f88901214f3aa03d68e028185e22 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,682 - INFO - [token=67e5f88901214f3aa03d68e028185e22 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,684 - ERROR - Error processing index 36: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,684 - INFO - ==================== Processing Token: 29e056fc277543c9bc42310b122c640e ====================
+2026-01-25 17:19:46,731 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,733 - INFO - [token=29e056fc277543c9bc42310b122c640e cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,733 - INFO - [token=29e056fc277543c9bc42310b122c640e cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,735 - ERROR - Error processing index 37: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,735 - INFO - ==================== Processing Token: ed5fc18c31904f96a8f0dbb99ff069c0 ====================
+2026-01-25 17:19:46,781 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,784 - INFO - [token=ed5fc18c31904f96a8f0dbb99ff069c0 cam=CAM_FRONT] w2c:
+tensor([[ 5.6848e-03, -9.9998e-01,  8.0507e-04,  5.0603e-03],
+        [-5.6367e-03, -8.3712e-04, -9.9998e-01,  1.5205e+00],
+        [ 9.9997e-01,  5.6801e-03, -5.6413e-03, -1.6923e+00],
+        [ 1.8669e-08, -1.0133e-10, -3.5053e-10,  1.0000e+00]])
+2026-01-25 17:19:46,784 - INFO - [token=ed5fc18c31904f96a8f0dbb99ff069c0 cam=CAM_FRONT] intrinsics:
+tensor([[633.2086,   0.0000, 408.1335],
+        [  0.0000, 720.4507, 279.6129],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,786 - ERROR - Error processing index 38: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,786 - INFO - ==================== Processing Token: 8687ba92abd3406aa797115b874ebeba ====================
+2026-01-25 17:19:46,836 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,837 - INFO - [token=8687ba92abd3406aa797115b874ebeba cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:46,838 - INFO - [token=8687ba92abd3406aa797115b874ebeba cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,839 - ERROR - Error processing index 39: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,840 - INFO - ==================== Processing Token: 5bbeb4e68d51413f81a370cb33ef27fb ====================
+2026-01-25 17:19:46,889 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,891 - INFO - [token=5bbeb4e68d51413f81a370cb33ef27fb cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:46,891 - INFO - [token=5bbeb4e68d51413f81a370cb33ef27fb cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,894 - ERROR - Error processing index 40: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,894 - INFO - ==================== Processing Token: e9a1c915c0d641d0b0a3019112a1ee90 ====================
+2026-01-25 17:19:46,943 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,945 - INFO - [token=e9a1c915c0d641d0b0a3019112a1ee90 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:46,945 - INFO - [token=e9a1c915c0d641d0b0a3019112a1ee90 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:46,948 - ERROR - Error processing index 41: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:46,948 - INFO - ==================== Processing Token: f5b8088835f247b8a5434a9f0daadc20 ====================
+2026-01-25 17:19:46,997 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:46,999 - INFO - [token=f5b8088835f247b8a5434a9f0daadc20 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:46,999 - INFO - [token=f5b8088835f247b8a5434a9f0daadc20 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,001 - ERROR - Error processing index 42: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,002 - INFO - ==================== Processing Token: 2021b6b367984ad7b18464a550d0ae8d ====================
+2026-01-25 17:19:47,052 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,054 - INFO - [token=2021b6b367984ad7b18464a550d0ae8d cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,055 - INFO - [token=2021b6b367984ad7b18464a550d0ae8d cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,056 - ERROR - Error processing index 43: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,057 - INFO - ==================== Processing Token: 7315022fc89147a6afc7f978601f8f38 ====================
+2026-01-25 17:19:47,108 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,109 - INFO - [token=7315022fc89147a6afc7f978601f8f38 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,110 - INFO - [token=7315022fc89147a6afc7f978601f8f38 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,112 - ERROR - Error processing index 44: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,112 - INFO - ==================== Processing Token: dc03fe4e0a374592af7701c66d5276c4 ====================
+2026-01-25 17:19:47,162 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,164 - INFO - [token=dc03fe4e0a374592af7701c66d5276c4 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,164 - INFO - [token=dc03fe4e0a374592af7701c66d5276c4 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,166 - ERROR - Error processing index 45: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,166 - INFO - ==================== Processing Token: b7f64f73e8a548488e6d85d9b0e13242 ====================
+2026-01-25 17:19:47,215 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,217 - INFO - [token=b7f64f73e8a548488e6d85d9b0e13242 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,218 - INFO - [token=b7f64f73e8a548488e6d85d9b0e13242 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,219 - ERROR - Error processing index 46: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,220 - INFO - ==================== Processing Token: 6dabc0fb1df045558f802246dd186b3f ====================
+2026-01-25 17:19:47,269 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,271 - INFO - [token=6dabc0fb1df045558f802246dd186b3f cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,271 - INFO - [token=6dabc0fb1df045558f802246dd186b3f cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,273 - ERROR - Error processing index 47: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,274 - INFO - ==================== Processing Token: 82597244941b4e79aa3e1e9cc6386f8b ====================
+2026-01-25 17:19:47,323 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,324 - INFO - [token=82597244941b4e79aa3e1e9cc6386f8b cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,325 - INFO - [token=82597244941b4e79aa3e1e9cc6386f8b cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,327 - ERROR - Error processing index 48: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,327 - INFO - ==================== Processing Token: 8bf071b1b92c4ff1bd5016bfb30de3f7 ====================
+2026-01-25 17:19:47,376 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,378 - INFO - [token=8bf071b1b92c4ff1bd5016bfb30de3f7 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,378 - INFO - [token=8bf071b1b92c4ff1bd5016bfb30de3f7 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,380 - ERROR - Error processing index 49: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,380 - INFO - ==================== Processing Token: b8766f4291d5449d95bab459ca724ad8 ====================
+2026-01-25 17:19:47,428 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,430 - INFO - [token=b8766f4291d5449d95bab459ca724ad8 cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,430 - INFO - [token=b8766f4291d5449d95bab459ca724ad8 cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,432 - ERROR - Error processing index 50: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,432 - INFO - ==================== Processing Token: dde297c8e12f44c4bc2f2c80e49d2b5a ====================
+2026-01-25 17:19:47,482 - WARNING - [Camera: CAM_FRONT] Missing width/height in cam_info, fallback to 1600x900 for intrinsics scaling.
+2026-01-25 17:19:47,484 - INFO - [token=dde297c8e12f44c4bc2f2c80e49d2b5a cam=CAM_FRONT] w2c:
+tensor([[ 1.0260e-02, -9.9987e-01, -1.2230e-02,  5.3679e-03],
+        [ 8.4335e-03,  1.2316e-02, -9.9989e-01,  1.4802e+00],
+        [ 9.9991e-01,  1.0156e-02,  8.5587e-03, -1.7347e+00],
+        [-3.6532e-08, -1.7475e-10,  6.1654e-11,  1.0000e+00]])
+2026-01-25 17:19:47,484 - INFO - [token=dde297c8e12f44c4bc2f2c80e49d2b5a cam=CAM_FRONT] intrinsics:
+tensor([[626.4066,   0.0000, 413.2941],
+        [  0.0000, 712.7115, 267.3690],
+        [  0.0000,   0.0000,   1.0000]])
+2026-01-25 17:19:47,486 - ERROR - Error processing index 51: 'render_alpha'
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 263, in render_occ_semantic_map
+    render_pkg["render_alpha"]
+KeyError: 'render_alpha'
+2026-01-25 17:19:47,487 - INFO - ==================== Processing Token: a0462df7186d4ca99ef58f455d53a42c ====================

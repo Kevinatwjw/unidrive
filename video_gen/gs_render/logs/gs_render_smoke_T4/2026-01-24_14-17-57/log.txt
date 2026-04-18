@@ -1,0 +1,3 @@
+2026-01-24 14:17:57,962 - INFO - Loading infos from ../data/nuscenes_mini_infos_temporal_train_scene_v2.pkl...
+2026-01-24 14:17:58,016 - INFO - Loaded 323 frames across 8 scenes for train split.
+2026-01-24 14:18:00,368 - INFO - [Metrics] MetricComputer ready (lpips=True) for train log.

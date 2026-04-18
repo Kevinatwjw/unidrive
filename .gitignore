@@ -1,0 +1,21 @@
+# 忽略大数据目录
+data/
+ckpt/
+*.pth
+*.pt
+*.npz
+*.npy
+*.tar
+*.gz
+*.bz2
+
+# 忽略系统文件
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.pth
+data/
+__pycache__/
+*.pth
+data/

@@ -1,0 +1,554 @@
+                                                VolSplat: Rethinking Feed-Forward 3D Gaussian Splatting with
+                                                                   Voxel-Aligned Prediction
+                                              Weijie Wang1,2∗ , Yeqing Chen3∗ , Zeyu Zhang2 , Hengyu Liu2,4 , Haoxiao Wang1 , Zhiyuan Feng5 ,
+                                                             Wenkang Qin2 , Zheng Zhu2† , Donny Y. Chen6 , Bohan Zhuang1†
+                                                   1
+                                                       Zhejiang University 2 GigaAI 3 University of Electronic Science and Technology of China
+                                                         4
+                                                           The Chinese University of Hong Kong 5 Tsinghua University 6 Monash University
+arXiv:2509.19297v1 [cs.CV] 23 Sep 2025
+
+
+
+
+                                            Abstract— Feed-forward 3D Gaussian Splatting (3DGS) has
+                                         emerged as a highly effective solution for novel view synthesis.
+                                         Existing methods predominantly rely on a pixel-aligned Gaus-
+                                         sian prediction paradigm, where each 2D pixel is mapped to                                                                             Novel View
+                                         a 3D Gaussian. We rethink this widely adopted formulation
+                                         and identify several inherent limitations: it renders the re-                                                      Gaussians
+                                         constructed 3D models heavily dependent on the number of
+                                                                                                                  Cross-view   Per-pixel         Gaussian
+                                         input views, leads to view-biased density distributions, and                                                               Rendering
+                                                                                                                   Matching    Prediction         Merge
+                                         introduces alignment errors, particularly when source views
+                                         contain occlusions or low texture. To address these challenges,                  (a) Pixel-aligned Feed-forward 3DGS
+                                         we introduce VolSplat, a new multi-view feed-forward paradigm
+                                         that replaces pixel alignment with voxel-aligned Gaussians. By
+                                         directly predicting Gaussians from a predicted 3D voxel grid, it
+                                         overcomes pixel alignment’s reliance on error-prone 2D feature
+                                                                                                                                                                                Novel View
+                                         matching, ensuring robust multi-view consistency. Furthermore,                                x
+                                         it enables adaptive control over Gaussian density based on
+                                         3D scene complexity, yielding more faithful Gaussian point                                                         Gaussians
+                                                                                                                        Feature
+                                                                                                                                            Voxel-aligned
+                                         clouds, improved geometric consistency, and enhanced novel-                Unprojection and                                Rendering
+                                                                                                                                             Prediction
+                                         view rendering quality. Experiments on widely used bench-                    Refinement
+                                         marks including RealEstate10K and ScanNet demonstrate that
+                                         VolSplat achieves state-of-the-art performance while producing                (b) Voxel-aligned Feed-forward 3DGS (Ours)
+                                         more plausible and view-consistent Gaussian reconstructions.
+                                         In addition to superior results, our approach establishes a        Fig. 1: Comparison between the pixel-aligned feed-
+                                         more scalable framework for feed-forward 3D reconstruction         forward method and our approach. Pixel-aligned feed-
+                                         with denser and more robust representations, paving the way        forward 3DGS methods suffer from two primary limitations:
+                                         for further research in wider communities. The video results,      1) 2D feature matching struggles to effectively resolve the
+                                         code and trained models are available on our project page:
+                                         https://lhmd.top/volsplat.                                         multi-view alignment problem, and 2) the Gaussian density
+                                                                                                            is constrained and cannot be adaptively controlled according
+                                                                 I. I NTRODUCTION                           to scene complexity. We propose VolSplat, a framework that
+                                            3D reconstruction is a cornerstone of modern robotics,          directly regresses Gaussians from 3D features based on a
+                                         empowering autonomous systems with the critical ability to         voxel-aligned prediction strategy. This approach achieves
+                                         perceive, map, and comprehend their physical environment,          adaptive control over scene complexity and resolves the
+                                         which is fundamental for advanced navigation, object ma-           multi-view alignment challenge.
+                                         nipulation, and intelligent interaction. Traditional optimiza-
+                                         tion based approaches, including Neural Radiance Fields            large scale datasets, and downstream tasks that require many
+                                         (NeRF) [1] and 3D Gaussian Splatting (3DGS) [2], obtain            reconstructions.
+                                         high fidelity results by iteratively enforcing photometric            Prior feed-forward 3DGS methods [6], [8], [9], [11],
+                                         or geometric consistency. These methods achieve excellent          [13] commonly rely on pixel alignment as their fundamen-
+                                         accuracy but are computationally intensive and slow to run         tal mechanism for associating image features with pixel
+                                         at inference time. By contrast, feed-forward approaches [3],       aligned Gaussians. In this design, per-pixel features from
+                                         [4], [5], [6], [7], [8], [9], [10], [11], [12], [13] trade per     precomputed image feature maps are unprojected to define
+                                         instance optimization for fast learned inference. A single         the corresponding Gaussians. The prevailing consensus has
+                                         forward pass predicts scene geometry or a 3D representation        been to perform fusion directly within the 2D feature rep-
+                                         directly from input images. This speed and simplicity make         resentation. However, pixel aligned designs inherit several
+                                         feed-forward systems attractive for real time applications,        intrinsic limitations. Sampling at discrete pixel locations
+                                                                                                            is sensitive to camera calibration and discretization error,
+                                           * Equal contribution. † Corresponding authors.                   produces inconsistent sampling patterns across views, and
+struggles in regions affected by occlusion, motion parallax,                          II. R ELATED W ORK
+or low texture. Because the association is mediated entirely     A. Novel View Synthesis
+by two dimensional image coordinates, the resulting 3D
+                                                                    Traditional approaches to Novel View Synthesis (NVS)
+predictions can suffer from depth ambiguities and unstable
+                                                                 primarily rely on geometry-based rendering methods that
+geometric reasoning, particularly when input viewpoints are
+                                                                 reconstruct explicit 3D scene geometry from images [18],
+sparse or when depth cues are weak.
+                                                                 image-based rendering techniques that interpolate between
+   In this work we shift the alignment paradigm from pixels
+                                                                 captured views without full 3D reconstruction [19], and light
+to voxels, illustrated in Fig. 1. Instead of sampling features
+                                                                 field rendering that samples and reprojects densely captured
+at projected pixel coordinates, we align and aggregate image
+                                                                 rays in space [20]. These methods required either accurate
+features directly into a 3D voxel grid that shares a canonical
+                                                                 geometric proxies, densely sampled viewpoints, or both to
+volumetric coordinate frame with the predicted geometry.
+                                                                 produce convincing visual results, limiting their applicability
+This voxel aligned formulation changes where and how
+                                                                 in real-world scenarios. The emergence of NeRF [1] marked
+information is associated. Features are deposited into and
+                                                                 a paradigm shift, significantly improving both rendering
+retrieved from consistent 3D locations, enabling the model
+                                                                 quality and robustness over prior methods, which learns a
+to reason volumetrically and to exploit inductive biases
+                                                                 continuous, implicit scene representation by utilizing a MLP
+of 3D U-Net [14] and sparse volumetric operators. Voxel
+                                                                 to map position and viewing direction to a corresponding
+alignment removes the need for per query 2D prediction
+                                                                 color and volume density. While NeRF-based methods [21],
+patterns and results in more stable multi-view fusion, cleaner
+                                                                 [22] require a long training time due to the per-ray rendering.
+occlusion handling, and better support for joint geometry and
+                                                                 3DGS [2] and its variants [23], [24], [25] have been intro-
+appearance inference.
+                                                                 duced to represent the 3D scene using a set of anisotropic
+   There are practical and conceptual advantages to voxel
+                                                                 3D Gaussians.
+alignment. Volumetric aggregation reduces floaters and view
+dependent inconsistency because information from multiple        B. 3D Voxelization
+views is fused into a shared 3D container before Gaus-              Voxelization, which discretizes 3D space into regular
+sian prediction. Operating in a 3D grid enables the use          voxel grids, has been a foundational representation in 3D
+of well studied 3D decoder and regularization strategies,        reconstruction and modeling [26]. Prior methods used dense
+which naturally encode locality and geometrical context.         grids for their simplicity, but suffered from high memory
+Voxel alignment simplifies the integration of auxiliary 3D       costs and poor scalability [27]. To address this, sparse struc-
+signals such as depth maps [9] and point clouds [15].            tures like octrees were introduced for more efficient storage
+These signals can be injected into or extracted from the         and computation [28]. In modern applications, voxels are
+same voxel frame without ad hoc reprojection heuristics.         widely used as input to 3D Convolutional Neural Network
+Finally, voxel centric representations are amenable to modern    (CNN) for tasks such as object detection [29] and semantic
+acceleration strategies such as sparse data structures, making   segmentation [30]. More recently, voxels are often used as
+the approach practical at the resolutions required for high      sparse scaffolding rather than as the final representation, sup-
+quality reconstruction.                                          porting more advanced rendering techniques. Representative
+   In this paper we present a feed-forward three dimensional     methods include Plenoxels [31] and K-Planes [32], which
+reconstruction framework built around voxel alignment. As        optimize voxel-based radiance fields for fast, high-quality
+shown in Fig. 2, we first construct 3D feature grids using       rendering, as well as structured strategies such as Scaffold-
+the extracted 2D image features, then refine the 3D features     GS [33] and Octree-GS [34], which leverage voxel grids to
+and use them to predict voxel-aligned Gaussians. We analyze      organize and accelerate 3DGS.
+the alignment errors that arise in pixel aligned pipelines and
+show how voxel alignment reduces these errors both concep-       C. Feed-Forward 3D Gaussian Splatting
+tually and empirically. Through systematic experiments on           Recent advances in feed-forward 3DGS [6], [8], [9],
+synthetic and real world benchmarks, we demonstrate that         [11], [13], [35], [36] offer a compelling alternative that
+voxel aligned feed-forward models achieve more accurate          directly predicts 3D Gaussians from input images in a
+and robust reconstructions than comparable pixel aligned         single forward pass: pixelSplat [6] proposes a two-view
+baselines on large-scale benchmarks such as ScanNet [16]         feed-forward pipeline that combines epipolar transformers
+and RealEstate10K [17]. Our contributions are as follows:        and depth prediction to generate Gaussians. MVSplat [8]
+   • We introduce voxel alignment as a principled alternative    introduces a cost-volume-based fusion strategy to enhance
+      to pixel alignment for feed-forward 3DGS and present       multi-view consistency. DepthSplat [9] leverages monocular
+      a practical end-to-end framework.                          depth features to improve fine 3D structure reconstruction
+   • We provide an analysis of alignment induced errors          from sparse views. Follow-up work extends feed-forward
+      in pixel aligned systems and show how volumetric           3DGS to more complex scenarios, including pose-free in-
+      aggregation mitigates these failure modes.                 puts [37], [38], online stream inputs [11], and more dense
+   • Experimental results suggest VolSplat achieves state-of-    inputs [10]. While these works adopt a pixel-aligned strategy
+      the-art performance on both public benchmarks Scan-        to predict Gaussian primitives, the pixel-wise formulation
+      Net [16] and RealEstate10K [17].                           struggles to handle multiple input views due to redundancy
+                       Mutli-view Transformer for 2D Feature Extraction
+                                                                                                                     Depth
+                                                                                                                   Prediction
+                                                                                                                    Module
+                                                                                                                                                                 Gaussians
+
+                                                                                                                                              Depth Maps
+                                                                                                                                                               Voxel-aligned
+                                                                                                                                 Unproject                      Prediction
+
+
+
+
+                                                                                                                                             Sparse 3D
+                                                                                                                                              Decoder
+                                                                                                                                                                             x
+
+
+  Input Images                                                            Image Features       Cost Volumes     Voxel Features                             Refined Voxel Features
+
+Fig. 2: Overview of VolSplat. Given multi-view images as input, we first extract 2D features for each image using
+a Transformer-based network and construct per-view cost volumes with plane sweeping. Depth Prediction Module then
+estimates a depth map for each view, which is used to unproject the 2D features into 3D space to form a voxel feature grid.
+Subsequently, we employ a sparse 3D decoder (details in Sec. III-C.1) to refine these features in 3D space and predict the
+parameters of a 3D Gaussian for each occupied voxel. Finally, novel views are rendered from the predicted 3D Gaussians.
+
+
+and inconsistency across pixels. Existing methods attempt                                                     resolution as the input image:
+to improve the per-pixel strategy by pruning the number
+                                                                                                                           Ffull = U (F),          Ffulli ∈ RH×W ×C                 (2)
+of Gaussians [35], token merging [39] and voxel-based
+fusion [36]. However, these approaches do not fundamen-                                                       where U is a feature upsampler such as CNN-based network
+tally address the limitations inherent in per-pixel processing.                                               (in MVSplat [8]) and deconvolution-based network [41] (in
+EVolSplat [40] has explored voxel features in autonomous                                                      DepthSplat [9]) and per-pixel Gaussian predictions are then
+driving scenarios, but it has not been generalized to general                                                 performed using the upsampled features:
+scenarios and requires explicit 3D point clouds as interme-                                                                                    ×N
+diate representations. In contrast, our method introduces a                                                      G = {(µi , Σi , αi , ci )}H×W
+                                                                                                                                           i=1    = Ψpred (Ff ull , P)              (3)
+voxel-aligned method, which eliminate the need for per-                                                       Where the position of the Gaussians are determined by the
+query 2D prediction patterns. This alignment enables more                                                     predicted depth and pixel location.
+stable multi-view fusion, cleaner occlusion handling, and                                                        While straightforward, this pixel-aligned formulation in-
+more coherent joint inference of geometry and appearance.                                                     troduces two critical limitations. First, the geometric ac-
+                                                                                                              curacy of the reconstruction is critically dependent on the
+                                      III. M ETHOD                                                            quality of the predicted depth map. After depth unprojecting
+                                                                                                              features into 3D space, the lack of interaction with neigh-
+A. Preliminary and Observation                                                                                boring points within the 3D space significantly contributes
+   Feed-forward 3D reconstruction aims to learn a mapping                                                     to the generation of floaters. Second, the structure of the
+                                                     H×W ×3
+from N input images I = {Ii }N   i=1 where Ii ∈ R
+                                                                                                              3D representation is rigidly tied to the 2D image grid. The
+                                                 N
+and their corresponding camera poses P = {Pi }i=1 , to a 3D                                                   total number of Gaussians is fixed at |S| = H × W × N ,
+scene representation. In the context of pixel-aligned 3DGS,                                                   which is often suboptimal and cause an over-densification of
+features are extracted from images and refined by cross-view                                                  Gaussians on simple, texture-less surfaces and an insufficient
+interaction:                                                                                                  number for representing complex geometry not captured at
+                                                                                           H    W
+                                                                                                              the pixel level. These observations reveal a fundamental bot-
+  F = {Fi }N
+           i=1 = h(Φimage (I, P)),                                               Fi ∈ R p × p ×C (1)          tleneck and motivate our proposed voxel-aligned framework,
+                                                                                                              designed to decouple the 3D representation from the 2D pixel
+where Φimage is a pretrained image encoder. The function                                                      grid.
+h is responsible for processing these features from different
+viewpoints, with its core purpose being to perform cross-                                                     B. 3D Feature Construction
+view feature matching and fusion. For pixel-aligned Gaussian                                                    1) Feature Extraction and Feature Matching: For N
+prediction, the features must be upsampled to the same                                                        input images, we first apply a weight-sharing ResNet [42]
+backbone to each RGB image to obtain s× downsampled
+feature maps. These features are then refined with cross-
+view attention that exchanges information with the two
+nearest neighboring views. For efficiency, this cross-attention                                                   x      Add            x
+
+is implemented using the Swin Transformer’s [43] local win-
+dow attention. After this stage we obtain cross-view–aware             Sparse Voxel      3D U-Net       Residual Voxel         Refined Voxel
+                                        H   W
+                           N
+Transformer features {Fi }i=1 (F i ∈ R p × p ×C ) , where C              Feature        Refinement         Feature                Feature
+denotes the feature dimension.
+                                                  N
+    Next, we build per-view cost volumes {Ci }i=1 using a             Fig. 3: Architecture of Sparse 3D Decoder. Sparse 3D
+plane-sweep strategy [44]. For each view i, we sample D               features are fed into a 3D U-Net for processing, which
+                       D
+candidate depths {dm }m=1 , warp the feature from neighbor-           predicts residual features for each voxel. These residual
+ing views to the reference view at each hypothesized depth,           features are then added to the original 3D voxel features
+and compute pairwise feature similarities [8].These similar-          to obtain the refined features.
+ities are aggregated by dot-product matching and stacked
+                                   N              H   W
+along the depth axis to form {Ci }i=1 , (Ci ∈ R s × s ×D )
+    To produce robust, multi-view consistent depth esti-              C. Feature Refinement and Gaussian Prediction
+mates,    a depth module fuses the monocular features                    1) Feature Refinement: To improve the spatial consistency
+           N                H  W
+                      ∈ R s × s ×C ) with the cost volume
+ i              i
+  Fmono i=1 (Fmono                                                    and structural fidelity of the voxel representation, we apply
+   i
+C and regresses a dense per-pixel depth map Di ∈ RH×W ,               an explicit voxel feature refinement stage as shown in Fig. 3.
+which serves as a geometric prior for lifting image features          Given an input voxel grid V (with per-voxel feature vectors),
+into 3D space. These per-view features F i and depths Di              a sparse convolutional 3D U-Net [14] R predicts a residual
+are used in the next stage to construct 3D point clouds and           voxel field R:
+voxel-based features for volumetric reasoning.
+                                                                                        R = R(V ),     Ri ∈ RV×C                            (7)
+    2) Lifting to 3D Feature: Given the predicted depth
+maps Di and camera parameters, we conveniently aggregate              where V denotes the set of occupied voxels and the refined
+different depth map views by transforming the point clouds            voxel features are obtained by a residual update:
+into a global coordinate system. First each pixel (u, v) in
+image space is unprojected to a 3D point in the camera                                V ′ = V + R,      V ′ i ∈ RV×C                        (8)
+coordinate frame using the camera intrinsics. Then the 3D             The refinement network is implemented with hierarchical
+point is transformed into the world coordinate system via             sparse 3D convolutional blocks, symmetric encoder–decoder
+the corresponding extrinsic parameters, including the rotation        stages, and upsampling layers connected by skip connections.
+matrix Ri and translation Ti vector.                                  This architecture enables multi-scale fusion of local and
+          Pworld = Ri Pcam + Ti                                       global geometric context while keeping computation efficient
+                                                                  through sparsity. The residual formulation encourages the
+                                        u
+                                                                      network to learn correction terms (fine geometric detail and
+                  = Ri Di (u, v) K −1 v  + Ti              (4)
+                                                                      consistency cues) rather than relearning the entire feature
+                                        1
+                                                                      content, which empirically stabilizes training and preserves
+By repeating this process across all views, we obtain a dense         the coarse voxel information supplied by the lifting stage.
+|S| = H × W × N point cloud in world space, where each                   2) Gaussian Prediction: The output of our network for
+3D point is associated with its corresponding image feature.          each voxel v is a set of learnable Gaussian parameters
+   To convert the unstructured dense point cloud P into               {[µ̄j , ᾱj , Σj , cj ] ∈ R18 }. These include the offset of the
+a structured volumetric representation, we voxelize the               Gaussian center µ̄j , opacity ᾱj , covariance Σj , and spherical
+points [45]. For each 3D point p = (xp , yp , zp ) we compute         harmonic color representation cj . To obtain the final render-
+integer voxel index (i, j, k) by dividing by the voxel size vs        ing parameters, we apply the following transformations:
+and rounding.
+                                                                                  µj = r · σ(µ̄j ) + Centerj ,
+              xp                 yp                 zp
+    i = rnd        , j = rnd          , k = rnd            (5)                          αj = σ(ᾱj )                                        (9)
+               vs                vs                 vs
+where rnd(·) denotes rounding to the nearest integer.                 where µj denotes the 3D center of the Gaussian, Centerj is
+   Let Si,j,k be the set of all points falling into voxel (i, j, k)   the centroid of voxel v and r is a hyperparameter controlling
+and fp be the image feature corresponding to each point               the spatial extent of the offset (typically set to three times
+p ∈ Si,j,k The features within this voxel are aggregated via          the voxel size), σ(·) denotes the sigmoid function.
+average pooling along the channel dimension, resulting in
+                                                                      D. Optimization
+the voxel feature. resulting in the voxel feature Vi,j,k :
+                                                                        Our network predicts a collection of 3D Gaussians
+                                1      X
+                   Vi,j,k =                  fp                 (6)   (µv , αv , Σv , cv )}v∈V . These per-voxel Gaussians are subse-
+                            |Si,j,k |                                 quently used to synthesize images at novel camera poses.
+                                     p∈Si,j,k
+     Inputs         GGN [35]   MVSplat [8]    DepthSplat [9]   VolSplat       Ground Truth     Inputs     FreeSplat [11]   VolSplat   Ground Truth
+
+                                   RealEstate10K                                                                ScanNet
+
+Fig. 4: Qualitative comparison under multi-view input conditions. The results on the left are from RealEstate10K [17],
+and the results on the right are from ScanNet [16]. Models are trained on each indicated dataset and tested on the same
+dataset. VolSplat achieved state-of-the-art results on both of them.
+
+
+The network is trained end-to-end using ground-truth RGB                        pixelSplat [6], MVSplat [8], FreeSplat [11], TranSplat [49]
+images as supervision. For a forward pass that renders                          and DepthSplat [9]. In contrast to the enhanced pixel-aligned
+M novel views, we optimize a combined photometric and                           approach, Gaussian Graph Network (GGN) [35] refines
+perceptual loss:                                                                the pixel-aligned approach by modeling the relationships
+     M                                                                        between groups of predicted Gaussians across different views
+                      (m)      (m)                    (m)       (m) 
+     X
+L=            LMSE Irender , Igt       + λ LLPIPS Irender , Igt                 while building upon it.
+     m=1                                                                           In contrast to both pixel-aligned and enhanced pixel-
+                                                                    (10)        aligned methods, VolSplat employs a voxel-aligned ap-
+where M is the number of novel views to render in a single                      proach, predicting Gaussian primitives within a 3D voxel
+forward pass. The LLPIPS [46] loss weight λ is set to 0.05.                     grid. This method aggregates multi-view evidence in 3D
+                                                                                space, aligning Gaussian predictions to a voxel structure,
+                       IV. E XPERIMENTS                                         which facilitates better geometric consistency and efficient
+A. Experimental Setup                                                           redundancy reduction.
+Datasets. We train our method using two expansive datasets,                        For quantitative evaluation, we adopt standard image qual-
+RealEstate10K [17] and ScanNet [16], and evaluate its                           ity metrics commonly used in NVS, including pixel-level
+performance on the held-out test splits of both. For                            Peak Signal-to-Noise Ratio (PSNR), patch-level Structural
+RealEstate10K, we adopt the conventional partition of 67,477                    Similarity Index Measure (SSIM),and feature-level Learned
+training scenes and 7,289 test scenes. As for ScanNet, which                    Perceptual Image Patch Similarity (LPIPS).
+consists of 1,513 videos of indoor scenes, we follow past                       Implementation details. We implement VolSplat using Py-
+work [47], [48], [11] in using roughly 100 scenes for training                  Torch [50] and optimize the model with the AdamW [51]
+and 8 scenes for evaluation. These datasets span a wide                         optimizer and a cosine learning rate schedule. The monoc-
+variety of environments, including indoor and outdoor real-                     ular Vision Transformer backbone is implemented using the
+estate walkthroughs (RealEstate10K), and real-world videos                      xFormers [52] library. For the pre-trained Depth Anything
+of numerous scenes suitable for indoor robot applications                       V2 [53] backbone, we use a lower learning rate of 2 × 10−6 ,
+(ScanNet). We resize training and test images to 256 × 256.                     while other layers are trained with a learning rate of 2×10−4
+Baselines and metrics. We benchmark VolSplat against                            following DepthSplat [9].
+several recent feed-forward methods for sparse-view novel                          For experiments on the RealEstate10K [17] and Scan-
+view synthesis, including both pixel-aligned and enhanced                       Net [16] dataset, we train the model for 150,000 iterations
+pixel-aligned Gaussian splatting approaches. Pixel-aligned                      using 4× A100 GPUs with a total batch size of 4. Following
+methods predict Gaussian parameters on a per-pixel basis                        the setting of the baseline, we use 256 × 256 as input
+in image space before unprojecting to 3D. These include                         resolution. In the training stage, the number of input views
+TABLE I: Quantitative comparisons on RealEstate10K
+[17]. The first five methods are all pixel-aligned methods,
+and GGN [35] performs post-processing on pixel-aligned
+Gaussians. † Model uses more input views to get more
+Gaussians for pruning. "PGS" stands for "average number
+of per-view Gaussians".
+     Method             PSNR ↑    SSIM ↑    LPIPS ↓     PGS
+     pixelSplat [6]      26.09    0.863      0.136     196608
+     MVSplat [8]         26.39    0.869      0.128      65536            DepthSplat [9]                      VolSplat
+     TranSplat [49]      26.69    0.875      0.125      65536
+     DepthSplat [9]      27.47    0.889      0.114      65536
+                                                                   Fig. 5: Visualization on Gaussians of DepthSplat [9]
+     GGN† [35]           26.18    0.825      0.154     9375
+                                                                   and VolSplat. The Gaussian distribution in the pixel-aligned
+     VolSplat            31.30    0.941      0.075     65529       method is limited by the pixel distribution of the input
+                                                                   view. Since the density must remain uniform, it cannot
+TABLE II: Quantitative comparisons on ScanNet [16].                learn the complex geometry of the corners of the washbasin
+FreeSplat [11] and FreeSplat++ [54] performs Gaussian              in the center and forces the Gaussians to be distributed
+fusion after pixel-aligned Gaussian prediction.                    to unnecessary edge areas. VolSplat is more realistic and
+                                                                   reasonable.
+     Method              PSNR ↑    SSIM ↑    LPIPS ↓     PGS
+     FreeSplat [11]       27.45     0.829     0.222     63668
+     FreeSplat++ [54]     27.45     0.829     0.223     69569
+                                                                   TABLE III: Cross-dataset generalization results on
+                                                                   ACID [55]. All models were trained on RealEstate10K [17]
+     VolSplat             28.41     0.906     0.127     65406
+                                                                   and evaluated on the test set without any fine-tuning.
+                                                                        Method            PSNR ↑   SSIM ↑   LPIPS ↓     PGS
+is set to 6, and we evaluate the model’s performance with               pixelSplat [6]     27.64   0.830     0.160    196608
+same numbers of input views.                                            MVSplat [8]        28.15   0.841     0.147     65536
+                                                                        TranSplat [49]     28.17   0.842     0.146     65536
+B. Experimental Results and Analysis                                    DepthSplat [9]     28.37   0.847     0.141     65536
+
+Comparisons with SoTA models. As shown in Tab. I                        VolSplat           32.65   0.932     0.092    65527
+and Tab. II, we report VolSplat’s performance compared to
+current mainstream pixel-aligned models [6], [8], [49], [11],
+[9] and their variant [35]. On both the RealEstate10K [17]         data complexity and distribution between different datasets.
+and ScanNet [16] datasets, VolSplat achieves state-of-the-art      In contrast, VolSplat is less susceptible to these domain
+results. Our experiments reveal a critical distinction between     shifts.
+pixel-aligned and voxel-aligned paradigms. A key observa-          Analysis of Gaussian Density. A fundamental principle
+tion is that under sparse multi-view settings, all pixel-aligned   of efficient 3D reconstruction is that the complexity of the
+models exhibit a significant degradation in performance. In        representation should adapt to the complexity of the scene.
+contrast, VolSplat demonstrates promising performance to           Real-world environments contain a mix of simple, planar
+these challenging conditions. As illustrated in Fig. 4, images     surfaces and intricate, high-frequency geometric details. An
+rendered by our method are largely free of the common              ideal model should allocate its descriptive capacity accord-
+floaters and artifacts that plague competing methods at object     ingly. However, pixel-aligned methods are inherently limited
+boundaries. This visual improvement stems directly from our        in this regard. Their paradigm of predicting one Gaussian per
+model’s ability to resolve multi-view alignment issues within      pixel results in a fixed number of primitives, predetermined
+its 3D feature representation, resulting in cleaner edges and      by the input image resolution (e.g., H ×W Gaussians from a
+a more coherent 3D scene reconstruction.                           reference view), regardless of whether the scene is a simple
+Cross-dataset generalization. Following MVSplat [8], we            room or a complex outdoor environment. In stark contrast,
+assess the generalization capabilities of our model on unseen      our voxel-aligned framework enables adaptive control over
+outdoor datasets to verify its broad reliability. To this end,     the density of the 3D Gaussians. By predicting primitives
+we conducted a cross-dataset generalization experiment by          based on the occupancy of 3D voxel features, VolSplat natu-
+taking our model pre-trained on the RealEstate10K [17]             rally allocates a higher concentration of Gaussians to regions
+dataset and evaluating it directly on the ACID [55] dataset        of high geometric detail while using a sparser representation
+without any fine-tuning.                                           for simple or empty spaces.
+   As demonstrated in Tab. III, VolSplat maintains signifi-           This adaptive capability is quantitatively validated by the
+cantly higher performance in this zero-shot transfer setting.      results we reported in Tab. I, Tab. II and Tab. III. Here, we
+We attribute this superior generalization to the inherent          analyze these findings in greater detail. The data shows that
+robustness of our voxel-aligned framework. Pixel-aligned           pixel-aligned methods consistently generate a large and con-
+models exhibit a much higher sensitivity to the variations in      stant number of Gaussians, irrespective of the scene content.
+TABLE IV: Analysis of voxel size. The default voxel size                       to a significant drop in performance, demonstrating that
+is more suitable for real-world data than other options.                       processing the initial voxel features is critical for producing
+     Voxel Size (cm)     PSNR ↑          SSIM ↑          LPIPS ↓       PGS
+                                                                               a coherent 3D representation. While substituting our module
+                                                                               with a sparse 3D CNN yields better results than no refine-
+     0.05                     31.03           0.939           0.077   65535
+     0.1 (default)            31.30           0.941           0.075   65529    ment, it still falls short of our full model’s performance. The
+     0.5                      28.73           0.916           0.132   64455    multi-scale feature fusion inherent in the U-Net structure
+     1                        21.22           0.782           0.315   57806    is crucial for capturing both fine-grained local details and
+                                                                               broader spatial context.
+TABLE V: Ablation of sparse 3D decoder. "w/ 3D CNN"
+means replacing the 3D U-Net with a sparse 3D CNN, and                                                    V. C ONCLUSION
+"w/o decoder" means removing the refinement stage.                                In this paper, we have addressed the fundamental limita-
+                                                                               tions inherent in the prevailing pixel-aligned paradigm for
+    Components       PSNR ↑       SSIM ↑          LPIPS ↓         Memory(GB)   feed-forward 3D Gaussian Splatting. We have identified that
+    default           31.30           0.941           0.075           8.06     existing methods suffer from a rigid coupling of Gaussian
+    w/ 3D CNN         29.84           0.926           0.096           8.04     density to input image resolution and a high sensitivity
+    w/o decoder       29.34           0.921           0.092           8.00
+                                                                               to multi-view alignment errors. To overcome these chal-
+                                                                               lenges, we have introduced VolSplat, a novel framework
+                                                                               that fundamentally shifts the reconstruction process from
+This leads to significant redundancy and computational inef-
+                                                                               2D pixels to a 3D voxel-aligned space. By constructing 3D
+ficiency, especially in simpler scenes. Conversely, Gaussians
+                                                                               voxel feature and predicting Gaussians directly from this
+for VolSplat demonstrate significant variance across different
+                                                                               unified representation, our method effectively decouples the
+scenes, confirming its ability to tailor the representation’s
+                                                                               3D scene from the constraints of the input views. This voxel-
+complexity, as shown in Fig. 5. Notably, VolSplat often
+                                                                               centric design enables adaptive control over Gaussian density
+achieves superior rendering quality with a more efficient and,
+                                                                               according to scene complexity and inherently resolves align-
+in many cases, more compact set of Gaussians compared to
+                                                                               ment ambiguities, leading to more geometrically consistent
+the brute-force density of pixel-aligned approaches.
+                                                                               and faithful reconstructions for downstream tasks.
+C. Ablations Study
+                                                                                                            R EFERENCES
+   In this section, we study the properties of our key com-
+                                                                                [1] B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoor-
+ponents on the RealEstate10K [17] dataset.                                          thi, and R. Ng, “Nerf: Representing scenes as neural radiance fields
+Ablation of Voxel Size. The voxel size is a critical hyperpa-                       for view synthesis,” Communications of the ACM, vol. 65, no. 1, pp.
+rameter in our framework, as it dictates the resolution of the                      99–106, 2021.
+                                                                                [2] B. Kerbl, G. Kopanas, T. Leimkühler, and G. Drettakis, “3d gaussian
+3D feature grid. This choice involves a fundamental trade-                          splatting for real-time radiance field rendering.” ACM Trans. Graph.,
+off between the fidelity of the geometric representation and                        vol. 42, no. 4, pp. 139–1, 2023.
+computational resource consumption. In Tab. IV, we ana-                         [3] A. Yu, V. Ye, M. Tancik, and A. Kanazawa, “pixelnerf: Neural radiance
+                                                                                    fields from one or few images,” in Proceedings of the IEEE/CVF
+lyze this trade-off by comparing our default setting against                        conference on computer vision and pattern recognition, 2021, pp.
+configurations with different voxels.                                               4578–4587.
+   Using a small voxel size increases the granularity of                        [4] Q. Wang, Z. Wang, K. Genova, P. P. Srinivasan, H. Zhou, J. T. Barron,
+                                                                                    R. Martin-Brualla, N. Snavely, and T. Funkhouser, “Ibrnet: Learning
+the 3D grid, allowing the model to capture finer geometric                          multi-view image-based rendering,” in Proceedings of the IEEE/CVF
+details. It comes at a significant cost, substantially increasing                   conference on computer vision and pattern recognition, 2021, pp.
+memory usage and processing time due to the cubic growth                            4690–4699.
+                                                                                [5] A. Chen, Z. Xu, F. Zhao, X. Zhang, F. Xiang, J. Yu, and H. Su,
+of the voxel volume. Conversely, employing a large voxel                            “Mvsnerf: Fast generalizable radiance field reconstruction from multi-
+size reduces the computational footprint but results in a                           view stereo,” in Proceedings of the IEEE/CVF international conference
+coarser quantization of the 3D space. Our default configura-                        on computer vision, 2021, pp. 14 124–14 133.
+                                                                                [6] D. Charatan, S. L. Li, A. Tagliasacchi, and V. Sitzmann, “pixelsplat: 3d
+tion strikes an effective balance, achieving state-of-the-art                       gaussian splats from image pairs for scalable generalizable 3d recon-
+performance while maintaining manageable computational                              struction,” in Proceedings of the IEEE/CVF conference on computer
+requirements.                                                                       vision and pattern recognition, 2024, pp. 19 457–19 467.
+                                                                                [7] K. Zhang, S. Bi, H. Tan, Y. Xiangli, N. Zhao, K. Sunkavalli, and
+Ablation of Model Architecture. Directly predicting Gaus-                           Z. Xu, “Gs-lrm: Large reconstruction model for 3d gaussian splatting,”
+sians from the initial unprojected 3D features is less effective,                   in European Conference on Computer Vision. Springer, 2024, pp. 1–
+particularly for challenging scenes with complex geometry                           19.
+                                                                                [8] Y. Chen, H. Xu, C. Zheng, B. Zhuang, M. Pollefeys, A. Geiger, T.-J.
+or sparse viewpoints. To address this, we incorporate a 3D                          Cham, and J. Cai, “Mvsplat: Efficient 3d gaussian splatting from sparse
+U-Net architecture to refine and enhance this raw feature                           multi-view images,” in European Conference on Computer Vision.
+volume. To validate the necessity and efficacy of this design,                      Springer, 2024, pp. 370–386.
+                                                                                [9] H. Xu, S. Peng, F. Wang, H. Blum, D. Barath, A. Geiger, and
+we conduct an ablation study with two variants: 1) removing                         M. Pollefeys, “Depthsplat: Connecting gaussian splatting and depth,”
+the refinement module entirely, and 2) replacing the 3D U-                          in Proceedings of the Computer Vision and Pattern Recognition
+Net with a standard 3D CNN.                                                         Conference, 2025, pp. 16 453–16 463.
+                                                                               [10] W. Wang, D. Y. Chen, Z. Zhang, D. Shi, A. Liu, and B. Zhuang,
+   The results, presented in Tab. V, confirm our architectural                      “Zpressor: Bottleneck-aware compression for scalable feed-forward
+choices. Removing the refinement stage altogether leads                             3dgs,” arXiv preprint arXiv:2505.23734, 2025.
+[11] Y. Wang, T. Huang, H. Chen, and G. H. Lee, “Freesplat: Generalizable       [32] S. Fridovich-Keil, G. Meanti, F. R. Warburg, B. Recht, and
+     3d gaussian splatting towards free view synthesis of indoor scenes,”            A. Kanazawa, “K-planes: Explicit radiance fields in space, time,
+     Advances in Neural Information Processing Systems, vol. 37, pp.                 and appearance,” in Proceedings of the IEEE/CVF Conference on
+     107 326–107 349, 2024.                                                          Computer Vision and Pattern Recognition, 2023, pp. 12 479–12 488.
+[12] Y. Chen, C. Zheng, H. Xu, B. Zhuang, A. Vedaldi, T.-J. Cham, and           [33] T. Lu, M. Yu, L. Xu, Y. Xiangli, L. Wang, D. Lin, and B. Dai,
+     J. Cai, “Mvsplat360: Feed-forward 360 scene synthesis from sparse               “Scaffold-gs: Structured 3d gaussians for view-adaptive rendering,”
+     views,” Advances in Neural Information Processing Systems, vol. 37,             in Proceedings of the IEEE/CVF Conference on Computer Vision and
+     pp. 107 064–107 086, 2024.                                                      Pattern Recognition, 2024, pp. 20 654–20 664.
+[13] G. Kang, S. Nam, X. Sun, S. Khamis, A. Mohamed, and E. Park,               [34] K. Ren, L. Jiang, T. Lu, M. Yu, L. Xu, Z. Ni, and B. Dai, “Octree-
+     “ilrm: An iterative large 3d reconstruction model,” arXiv preprint              gs: Towards consistent real-time rendering with lod-structured 3d
+     arXiv:2507.23277, 2025.                                                         gaussians,” arXiv preprint arXiv:2403.17898, 2024.
+[14] Ö. Çiçek, A. Abdulkadir, S. S. Lienkamp, T. Brox, and O. Ron-              [35] S. Zhang, X. Fei, F. Liu, H. Song, and Y. Duan, “Gaussian graph
+     neberger, “3d u-net: learning dense volumetric segmentation from                network: Learning efficient and generalizable gaussian representations
+     sparse annotation,” in International conference on medical image                from multi-view images,” Advances in Neural Information Processing
+     computing and computer-assisted intervention. Springer, 2016, pp.               Systems, vol. 37, pp. 50 361–50 380, 2024.
+     424–432.                                                                   [36] L. Jiang, Y. Mao, L. Xu, T. Lu, K. Ren, Y. Jin, X. Xu, M. Yu, J. Pang,
+[15] D. Shi, W. Wang, D. Y. Chen, Z. Zhang, J. Bian, B. Zhuang,                      F. Zhao, et al., “Anysplat: Feed-forward 3d gaussian splatting from
+     and C. Shen, “Revisiting depth representations for feed-forward 3d              unconstrained views,” arXiv preprint arXiv:2505.23716, 2025.
+     gaussian splatting,” arXiv preprint arXiv:2506.05327, 2025.                [37] B. Ye, S. Liu, H. Xu, X. Li, M. Pollefeys, M.-H. Yang, and S. Peng,
+[16] A. Dai, A. X. Chang, M. Savva, M. Halber, T. Funkhouser, and                    “No pose, no problem: Surprisingly simple 3d gaussian splats from
+     M. Nießner, “Scannet: Richly-annotated 3d reconstructions of indoor             sparse unposed images,” arXiv preprint arXiv:2410.24207, 2024.
+     scenes,” in Proceedings of the IEEE conference on computer vision          [38] G. Kang, J. Yoo, J. Park, S. Nam, H. Im, S. Shin, S. Kim, and
+     and pattern recognition, 2017, pp. 5828–5839.                                   E. Park, “Selfsplat: Pose-free and 3d prior-free generalizable 3d
+[17] T. Zhou, R. Tucker, J. Flynn, G. Fyffe, and N. Snavely, “Stereo                 gaussian splatting,” in Proceedings of the Computer Vision and Pattern
+     magnification: Learning view synthesis using multiplane images,”                Recognition Conference, 2025, pp. 22 012–22 022.
+     arXiv preprint arXiv:1805.09817, 2018.                                     [39] C. Ziwen, H. Tan, K. Zhang, S. Bi, F. Luan, Y. Hong, L. Fuxin,
+[18] P. E. Debevec, C. J. Taylor, and J. Malik, “Modeling and rendering              and Z. Xu, “Long-lrm: Long-sequence large reconstruction model
+     architecture from photographs: A hybrid geometry-and image-based                for wide-coverage gaussian splats,” arXiv preprint arXiv:2410.12781,
+     approach,” in Seminal Graphics Papers: Pushing the Boundaries,                  2024.
+     Volume 2, 2023, pp. 465–474.                                               [40] S. Miao, J. Huang, D. Bai, X. Yan, H. Zhou, Y. Wang, B. Liu,
+[19] D. Ji, J. Kwon, M. McFarland, and S. Savarese, “Deep view morph-                A. Geiger, and Y. Liao, “Evolsplat: Efficient volume-based gaussian
+     ing,” in Proceedings of the IEEE conference on computer vision and              splatting for urban view synthesis,” in Proceedings of the Computer
+     pattern recognition, 2017, pp. 2155–2163.                                       Vision and Pattern Recognition Conference, 2025, pp. 11 286–11 296.
+[20] M. Levoy and P. Hanrahan, “Light field rendering,” in Seminal              [41] A. Odena, V. Dumoulin, and C. Olah, “Deconvolution and
+     Graphics Papers: Pushing the Boundaries, Volume 2, 2023, pp. 441–               checkerboard artifacts,” Distill, 2016. [Online]. Available: http:
+     452.                                                                            //distill.pub/2016/deconv-checkerboard
+[21] J. T. Barron, B. Mildenhall, M. Tancik, P. Hedman, R. Martin-Brualla,      [42] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image
+     and P. P. Srinivasan, “Mip-nerf: A multiscale representation for anti-          recognition,” in Proceedings of the IEEE conference on computer
+     aliasing neural radiance fields,” in Proceedings of the IEEE/CVF                vision and pattern recognition, 2016, pp. 770–778.
+     international conference on computer vision, 2021, pp. 5855–5864.          [43] Z. Liu, Y. Lin, Y. Cao, H. Hu, Y. Wei, Z. Zhang, S. Lin, and
+[22] J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, and P. Hedman,        B. Guo, “Swin transformer: Hierarchical vision transformer using
+     “Zip-nerf: Anti-aliased grid-based neural radiance fields,” in Proceed-         shifted windows,” in Proceedings of the IEEE/CVF international
+     ings of the IEEE/CVF International Conference on Computer Vision,               conference on computer vision, 2021, pp. 10 012–10 022.
+     2023, pp. 19 697–19 705.                                                   [44] H. Xu, J. Zhang, J. Cai, H. Rezatofighi, F. Yu, D. Tao, and A. Geiger,
+[23] Z. Fan, K. Wang, K. Wen, Z. Zhu, D. Xu, Z. Wang, et al., “Light-                “Unifying flow, stereo and depth estimation,” IEEE Transactions on
+     gaussian: Unbounded 3d gaussian compression with 15x reduction and              Pattern Analysis and Machine Intelligence, vol. 45, no. 11, pp. 13 941–
+     200+ fps,” Advances in neural information processing systems, vol. 37,          13 958, 2023.
+     pp. 140 138–140 158, 2024.                                                 [45] T. Wang, X. Mao, C. Zhu, R. Xu, R. Lyu, P. Li, X. Chen, W. Zhang,
+[24] Z. Zhu, Z. Fan, Y. Jiang, and Z. Wang, “Fsgs: Real-time few-shot                K. Chen, T. Xue, et al., “Embodiedscan: A holistic multi-modal
+     view synthesis using gaussian splatting,” in European conference on             3d perception suite towards embodied ai,” in Proceedings of the
+     computer vision. Springer, 2024, pp. 145–163.                                   IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+[25] H. Liu, Y. Wang, C. Li, R. Cai, K. Wang, W. Li, P. Molchanov,                   2024, pp. 19 757–19 767.
+     P. Wang, and Z. Wang, “Flexgs: Train once, deploy everywhere               [46] R. Zhang, P. Isola, A. A. Efros, E. Shechtman, and O. Wang, “The
+     with many-in-one flexible 3d gaussian splatting,” in Proceedings of             unreasonable effectiveness of deep features as a perceptual metric,” in
+     the Computer Vision and Pattern Recognition Conference, 2025, pp.               Proceedings of the IEEE conference on computer vision and pattern
+     16 336–16 345.                                                                  recognition, 2018, pp. 586–595.
+[26] D. Meagher, “Geometric modeling using octree encoding,” Computer           [47] X. Zhang, S. Bi, K. Sunkavalli, H. Su, and Z. Xu, “Nerfusion: Fusing
+     graphics and image processing, vol. 19, no. 2, pp. 129–147, 1982.               radiance fields for large-scale scene reconstruction,” in Proceedings of
+[27] A. E. Kaufman and K. Mueller, “Overview of volume rendering.” The               the IEEE/CVF conference on computer vision and pattern recognition,
+     visualization handbook, vol. 7, pp. 127–174, 2005.                              2022, pp. 5449–5458.
+[28] C. H. Koneputugodage, Y. Ben-Shabat, and S. Gould, “Octree guided          [48] Y. Gao, Y.-P. Cao, and Y. Shan, “Surfelnerf: Neural surfel radiance
+     unoriented surface reconstruction,” in Proceedings of the IEEE/CVF              fields for online photorealistic reconstruction of indoor scenes,” in
+     Conference on Computer Vision and Pattern Recognition, 2023, pp.                Proceedings of the IEEE/CVF conference on computer vision and
+     16 717–16 726.                                                                  pattern recognition, 2023, pp. 108–118.
+[29] Y. Zhou and O. Tuzel, “Voxelnet: End-to-end learning for point cloud       [49] J. Kim, J. Noh, D.-G. Lee, and A. Kim, “Transplat: Surface
+     based 3d object detection,” in Proceedings of the IEEE conference on            embedding-guided 3d gaussian splatting for transparent object ma-
+     computer vision and pattern recognition, 2018, pp. 4490–4499.                   nipulation,” arXiv preprint arXiv:2502.07840, 2025.
+[30] G. Riegler, A. Osman Ulusoy, and A. Geiger, “Octnet: Learning deep         [50] A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan,
+     3d representations at high resolutions,” in Proceedings of the IEEE             T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, et al., “Pytorch: An
+     conference on computer vision and pattern recognition, 2017, pp.                imperative style, high-performance deep learning library,” Advances
+     3577–3586.                                                                      in neural information processing systems, vol. 32, 2019.
+[31] S. Fridovich-Keil, A. Yu, M. Tancik, Q. Chen, B. Recht, and                [51] I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,”
+     A. Kanazawa, “Plenoxels: Radiance fields without neural networks,”              arXiv preprint arXiv:1711.05101, 2017.
+     in Proceedings of the IEEE/CVF conference on computer vision and           [52] B. Lefaudeux, F. Massa, D. Liskovich, W. Xiong, V. Caggiano,
+     pattern recognition, 2022, pp. 5501–5510.                                       S. Naren, M. Xu, J. Hu, M. Tintore, S. Zhang, P. Labatut, D. Haziza,
+     L. Wehrstedt, J. Reizenstein, and G. Sizov, “xformers: A modu-
+     lar and hackable transformer modelling library,” https://github.com/
+     facebookresearch/xformers, 2022.
+[53] L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng, and H. Zhao,
+     “Depth anything v2,” arXiv:2406.09414, 2024.
+[54] Y. Wang, T. Huang, H. Chen, and G. H. Lee, “Freesplat++: General-
+     izable 3d gaussian splatting for efficient indoor scene reconstruction,”
+     arXiv preprint arXiv:2503.22986, 2025.
+[55] A. Liu, R. Tucker, V. Jampani, A. Makadia, N. Snavely, and
+     A. Kanazawa, “Infinite nature: Perpetual view generation of natural
+     scenes from a single image,” in Proceedings of the IEEE/CVF Inter-
+     national Conference on Computer Vision, 2021, pp. 14 458–14 467.
+

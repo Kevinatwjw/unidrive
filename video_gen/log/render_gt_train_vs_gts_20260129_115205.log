@@ -1,0 +1,367 @@
+2026-01-29 11:52:05,779 - INFO - === Rendering Experiment Started ===
+2026-01-29 11:52:05,779 - INFO - Command Args: Namespace(index_list=None, dataset_path='./data/nuscenes/', occ_path='./data/gts', layout_path='./data/bev_layout/2hz_200_200_16/train', render_path='./data/results/video/render_maps_2Hz_mini_2', vis=False, log_dir='./log', data_mode='gt', train_pkl_path='./data/nuscenes_mini_infos_temporal_train_scene_v2.pkl', split='train')
+2026-01-29 11:52:05,779 - INFO - OCC Input Source: ./data/gts
+2026-01-29 11:52:05,779 - INFO - Layout Input Source: ./data/bev_layout/2hz_200_200_16/train
+2026-01-29 11:52:05,779 - INFO - Output Render Path: ./data/results/video/render_maps_2Hz_mini_2
+2026-01-29 11:52:05,779 - INFO - =====================================
+2026-01-29 11:52:05,849 - INFO - ==================== Processing Token: ca9a282c9e77460f8360f564131a8af5 ====================
+2026-01-29 11:52:05,909 - ERROR - Error processing index 0: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:05,910 - INFO - ==================== Processing Token: 39586f9d59004284a7114a68825e8eec ====================
+2026-01-29 11:52:05,934 - ERROR - Error processing index 1: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:05,935 - INFO - ==================== Processing Token: 356d81f38dd9473ba590f39e266f54e5 ====================
+2026-01-29 11:52:05,960 - ERROR - Error processing index 2: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:05,961 - INFO - ==================== Processing Token: e0845f5322254dafadbbed75aaa07969 ====================
+2026-01-29 11:52:05,985 - ERROR - Error processing index 3: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:05,987 - INFO - ==================== Processing Token: c923fe08b2ff4e27975d2bf30934383b ====================
+2026-01-29 11:52:06,012 - ERROR - Error processing index 4: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,013 - INFO - ==================== Processing Token: f1e3d9d08f044c439ce86a2d6fcca57b ====================
+2026-01-29 11:52:06,038 - ERROR - Error processing index 5: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,039 - INFO - ==================== Processing Token: 4f545737bf3347fbbc9af60b0be9a963 ====================
+2026-01-29 11:52:06,067 - ERROR - Error processing index 6: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,069 - INFO - ==================== Processing Token: 7626dde27d604ac28a0240bdd54eba7a ====================
+2026-01-29 11:52:06,098 - ERROR - Error processing index 7: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,099 - INFO - ==================== Processing Token: be99ffc878b24aca8956bbb4e0f97d0c ====================
+2026-01-29 11:52:06,129 - ERROR - Error processing index 8: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,131 - INFO - ==================== Processing Token: 9813c23a5f1448b09bb7910fea9baf20 ====================
+2026-01-29 11:52:06,166 - ERROR - Error processing index 9: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,168 - INFO - ==================== Processing Token: 023c4df2d451409881d8e6ea82f14704 ====================
+2026-01-29 11:52:06,197 - ERROR - Error processing index 10: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,198 - INFO - ==================== Processing Token: c235638ed66145988d17f9d0601923f2 ====================
+2026-01-29 11:52:06,226 - ERROR - Error processing index 11: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,227 - INFO - ==================== Processing Token: bc3c8a953f6b4dcdb77b521d89f3d9d5 ====================
+2026-01-29 11:52:06,255 - ERROR - Error processing index 12: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,257 - INFO - ==================== Processing Token: 1e3d79dae62742a0ad64c91679863358 ====================
+2026-01-29 11:52:06,286 - ERROR - Error processing index 13: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,288 - INFO - ==================== Processing Token: 2afb9d32310e4546a71cbe432911eca2 ====================
+2026-01-29 11:52:06,318 - ERROR - Error processing index 14: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,320 - INFO - ==================== Processing Token: cd21dbfc3bd749c7b10a5c42562e0c42 ====================
+2026-01-29 11:52:06,352 - ERROR - Error processing index 15: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,353 - INFO - ==================== Processing Token: 88449a5cb1644a199c1c11f6ac034867 ====================
+2026-01-29 11:52:06,384 - ERROR - Error processing index 16: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,385 - INFO - ==================== Processing Token: 2ff86dc19c4644a1a88ce5ba848f56e5 ====================
+2026-01-29 11:52:06,414 - ERROR - Error processing index 17: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,416 - INFO - ==================== Processing Token: bf2938e43c6f487497cda76b51bfc406 ====================
+2026-01-29 11:52:06,446 - ERROR - Error processing index 18: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,447 - INFO - ==================== Processing Token: b26e791522294bec90f86fd72226e35c ====================
+2026-01-29 11:52:06,476 - ERROR - Error processing index 19: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,478 - INFO - ==================== Processing Token: c844bf5a9f2243ff8f4bf2c85fe218ff ====================
+2026-01-29 11:52:06,507 - ERROR - Error processing index 20: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,509 - INFO - ==================== Processing Token: fedfb3a6cb804635a0f47143f9ca8d6f ====================
+2026-01-29 11:52:06,540 - ERROR - Error processing index 21: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,542 - INFO - ==================== Processing Token: 965f6af5a92449348409029a5f048a38 ====================
+2026-01-29 11:52:06,571 - ERROR - Error processing index 22: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,573 - INFO - ==================== Processing Token: 4711bcd34644420da8bc77163431888e ====================
+2026-01-29 11:52:06,602 - ERROR - Error processing index 23: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,604 - INFO - ==================== Processing Token: a34fabc7aa674713b71f98ec541eb2d4 ====================
+2026-01-29 11:52:06,634 - ERROR - Error processing index 24: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,636 - INFO - ==================== Processing Token: c78067571d104caba7c568a847d56971 ====================
+2026-01-29 11:52:06,667 - ERROR - Error processing index 25: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,668 - INFO - ==================== Processing Token: 4246e57f018745c9b2bc68feb3d71b58 ====================
+2026-01-29 11:52:06,699 - ERROR - Error processing index 26: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,701 - INFO - ==================== Processing Token: a7acb150914b40bdad9a2dc4e657cbf9 ====================
+2026-01-29 11:52:06,731 - ERROR - Error processing index 27: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,733 - INFO - ==================== Processing Token: 0cd661df01aa40c3bb3a773ba86f753a ====================
+2026-01-29 11:52:06,763 - ERROR - Error processing index 28: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,764 - INFO - ==================== Processing Token: 378a3a3e9af346308ab9dff8ced46d9c ====================
+2026-01-29 11:52:06,794 - ERROR - Error processing index 29: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,796 - INFO - ==================== Processing Token: eef55c3b48f34d949959b45130ee293a ====================
+2026-01-29 11:52:06,825 - ERROR - Error processing index 30: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,827 - INFO - ==================== Processing Token: 5fda58ee3ae44ab9b4bbac7a2de66c27 ====================
+2026-01-29 11:52:06,855 - ERROR - Error processing index 31: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,857 - INFO - ==================== Processing Token: 919e3c4cec934168a3152077a9adcbea ====================
+2026-01-29 11:52:06,885 - ERROR - Error processing index 32: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,887 - INFO - ==================== Processing Token: b73152cab88f49d9ba195da81fde1809 ====================
+2026-01-29 11:52:06,915 - ERROR - Error processing index 33: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,917 - INFO - ==================== Processing Token: 6aa6fa91e0d1492e812eb7e57c47df6e ====================
+2026-01-29 11:52:06,944 - ERROR - Error processing index 34: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,946 - INFO - ==================== Processing Token: aa581aac963a4fad848ac11fe66e8637 ====================
+2026-01-29 11:52:06,974 - ERROR - Error processing index 35: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+Traceback (most recent call last):
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 460, in <module>
+    render_occ_semantic_map(
+  File "/home/kevin/Uniscene/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/video_gen/gs_render/gaussian_model/render_eval_condition_gussian.py", line 153, in render_occ_semantic_map
+    create_full_center_coords(shape=(200, 200, 16), x_range=(-40.0, 40.0), y_range=(-40.0, 40.0), z_range=(-1, 5.4))
+  File "/home/kevin/anaconda3/envs/uniscene/lib/python3.9/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW
+2026-01-29 11:52:06,976 - INFO - ==================== Processing Token: 67e5f88901214f3aa03d68e028185e22 ====================

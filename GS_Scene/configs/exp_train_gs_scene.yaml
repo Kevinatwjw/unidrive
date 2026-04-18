@@ -1,0 +1,8 @@
+dataset:
+  Tframe: 3
+
+trainer:
+  batch_size: 1
+  grad_accum: 2
+  render_max_gaussians: 2400000
+  sem_noise_rate: 0.05

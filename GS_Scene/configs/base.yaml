@@ -1,0 +1,247 @@
+seed: 42
+
+model:
+  dim: 128
+  num_queries: 24
+  query_selection_mode: budget_st
+  use_checkpoint: false
+  sparse_use_unet: true
+  attn_backend: flash
+  enable_rgb: true
+  rgb_embed_dim: 1024
+  rgb_depth: 24
+  rgb_num_heads: 16
+  rgb_patch_embed: dinov2_vitl14_reg
+  rgb_freeze_backbone: true
+  rgb_freeze_attention: true
+  rgb_pretrained_path: null
+  vggt_ckpt_path: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/ckpt/vggt/vggt_aggregator.pt
+  rgb_dense_decoder: false
+  rgb_dense_decoder_mode: train_val
+  rgb_dense_hidden_dim: 256
+  rgb_dpt_fusion: false
+  rgb_dpt_out_channels: [256, 512, 1024, 1024]
+  rgb_intermediate_layer_idx: [4, 11, 17, 23]
+  dyn_aux_every_n: 5
+  dyn_head_hidden: 64
+  color_chunk_n: 128
+  enable_scene_cross_attn: true
+  scene_token_num: 16
+  scene_token_compressor_layers: 2
+  scene_cross_attn_layers: 1
+  appearance_head_hidden: 256
+  appearance_gate_init: -4.0
+  enable_photometric_correction: false
+  photometric_num_cameras: 6
+  photometric_use_mlp: false
+  enable_semantic_quota: true
+  quota_warmup_floor_ratio: 0.70
+  opacity_init_bias: -0.1
+  initial_hard_scale_max: 0.6
+  base_query_ratio: 0.25
+  rgb_backprop_ratio: 0.0
+  prop_delta_max: 1.25
+  prop_support_floor: 0.0
+  prop_support_scale: 1.0
+  proj_footprint_weight: 1.0
+  view_coverage_weight: 1.0
+  expected_depth_weight: 1.0
+  flat_scale_cap_near: 0.06
+  flat_scale_cap_far: 0.15
+  enable_sky: true
+  sky_resolution: 96
+  sky_radius: 80.0
+
+loss:
+  struct_recipe:
+    struct_semantic_aux: 0.40
+    struct_prob_occ: 1.0
+    struct_prob_sem: 0.85
+    struct_quota: 0.05
+    quota_active_tau: 0.25
+    quota_temperature: 0.08
+    rgb_pass_start_epoch: 1
+    struct_shape: 1.0
+    struct_flat_surface: 1.0
+  render_recipe:
+    render_rgb_l1: 0.0
+    render_rgb_ssim: 0.0
+    render_rgb_lpips: 0.0
+    render_opacity_stab: 0.0
+    render_sky_rgb: 0.0
+    render_sky_opacity: 0.0
+    alpha_floor: 0.35
+    render_depth_sparse: 0.35
+    render_normal_dense: 0.30
+    render_semantic_2d: 0.15
+  temporal_recipe:
+    temporal_dynamic: 0.01
+    temporal_dyn_aux: 0.0
+    temporal_dyn_sup: 0.5
+    temporal_warp: 0.03
+    temporal_scene_flow: 0.0
+    temporal_lifespan: 0.002
+  semantic_aux_3d_query_scope: struct_soft
+  masking:
+    ignore_sky_in_rgb: true
+    ignore_outside_occ_in_rgb: true
+    use_occ_coverable_mask: true
+
+dataset:
+  data_root: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/nuscenes
+  train_info_pkl: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/nuscenes_infos_temporal_train_scene_v2.pkl
+  val_info_pkl: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/nuscenes_infos_temporal_val_scene_v2.pkl
+  voxel_root: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/gts
+  layout_root: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/bev_layout
+  semantic_mask_root: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/nuscenes_semantic
+  lidar_depth_root: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/lidar_depth
+  dense_normal_root: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/nuscenes_normal_448_800
+  dynamic_mask_source: hybrid_intersection
+  dynamic_vel_thresh: 0.3
+  Tframe: 3
+  sample_stride: 1
+  resize_h: 448
+  resize_w: 560
+
+trainer:
+  batch_size: 1
+  num_workers: 8
+  epochs: 100
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_iters: 3000
+  grad_accum: 2
+  num_views_per_iter: 3
+  grad_clip: 1.0
+  save_dir: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/ckpt/GS_scene_v4
+  save_every: 1
+  log_every: 10
+  resume: null
+  result_dir: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/data/results/GS_scene_v4
+  tb_logdir: /root/UniScene-Unified-Occupancy-centric-Driving-Scene-Generation/GS_scene_v4/log/tb
+  save_full: true
+  save_modular: false
+  reset_color_head: false
+  run_val: true
+  val_split: val
+  val_every: 1
+  val_num_views: 3
+  val_max_batches: 20
+  export_vis: true
+  export_ply: true
+  export_gif: false
+  export_mp4: true
+  export_compact_vis: true
+  export_video_format: mp4
+  ply_color_mode: auto
+  sequence_fps: 1
+  vis_anchor_batch: 0
+  vis_anchor_b: 0
+  vis_anchor_t: 0
+  vis_anchor_view: 0
+  temporal_dynamic_max_points: 1024
+  render_max_distance: 90.0
+  render_max_gaussians: 2400000
+  sem_noise_rate: 0.1
+  struct_weight: 1.0
+  render_weight: 1.0
+  temporal_weight: 0.0
+  phase_scheduler: true
+  phase_transition_epochs: "10,25"
+  phase_plateau_metric: val/miou_3d
+  phase_plateau_patience: 999
+  phase_ramp_steps: 300
+  amp_dtype: bf16
+  phases:
+    - name: phase_1_structure_stabilize
+      struct_weight: 1.0
+      render_weight: 1.0
+      temporal_weight: 0.0
+      struct_semantic_aux: 0.40
+      struct_prob_sem: 0.85
+      struct_quota: 0.05
+      semantic_aux_3d_query_scope: struct_soft
+      struct_flat_surface: 1.0
+      rgb_backprop_ratio: 0.0
+      rgb_pass_start_epoch: 1
+      render_rgb_l1: 0.05
+      render_rgb_ssim: 0.0
+      render_rgb_lpips: 0.0
+      render_opacity_stab: 0.05
+      render_sky_rgb: 0.05
+      render_sky_opacity: 0.05
+      render_depth_sparse: 0.35
+      render_normal_dense: 0.30
+      render_semantic_2d: 0.15
+      train_render_use_budget_mask: true
+      train_render_budget_warmup_epochs: 1
+      temporal_decay_enabled: false
+      enable_lpips: false
+      temporal_dyn_sup: 0.0
+      temporal_dyn_aux: 0.0
+      val_use_budget_mask: true
+      val_collect_budgeted_diagnostics: false
+      active_groups: [struct, render]
+      freeze_modules: []
+    - name: phase_2_color_bootstrap
+      struct_weight: 0.55
+      render_weight: 1.0
+      temporal_weight: 0.0
+      struct_semantic_aux: 0.15
+      struct_prob_sem: 0.70
+      struct_quota: 0.12
+      semantic_aux_3d_query_scope: struct_soft
+      struct_flat_surface: 1.0
+      rgb_backprop_ratio: 1.0
+      rgb_pass_start_epoch: 1
+      render_rgb_l1: 1.0
+      render_rgb_ssim: 0.05
+      render_rgb_lpips: 0.0
+      render_opacity_stab: 0.03
+      render_sky_rgb: 0.20
+      render_sky_opacity: 0.03
+      render_depth_sparse: 0.12
+      render_normal_dense: 0.08
+      render_semantic_2d: 0.02
+      train_render_use_budget_mask: true
+      train_render_budget_warmup_epochs: 1
+      temporal_decay_enabled: false
+      enable_lpips: false
+      temporal_dyn_sup: 0.5
+      temporal_dyn_aux: 0.0
+      val_use_budget_mask: true
+      val_collect_budgeted_diagnostics: false
+      active_groups: [struct, render]
+      freeze_modules: [heads.head_sem, occ_sem_shortcut]
+    - name: phase_3_appearance_temporal_refine
+      struct_weight: 0.35
+      render_weight: 1.0
+      temporal_weight: 0.06
+      struct_semantic_aux: 0.08
+      struct_prob_sem: 0.60
+      struct_quota: 0.10
+      semantic_aux_3d_query_scope: active_only
+      struct_flat_surface: 1.0
+      rgb_backprop_ratio: 1.0
+      rgb_pass_start_epoch: 1
+      render_rgb_l1: 1.0
+      render_rgb_ssim: 0.15
+      render_rgb_lpips: 0.0
+      render_opacity_stab: 0.02
+      render_sky_rgb: 0.25
+      render_sky_opacity: 0.02
+      render_depth_sparse: 0.06
+      render_normal_dense: 0.05
+      render_semantic_2d: 0.01
+      train_render_use_budget_mask: true
+      train_render_budget_warmup_epochs: 1
+      temporal_decay_enabled: true
+      enable_lpips: false
+      temporal_dyn_sup: 0.8
+      temporal_dyn_aux: 0.15
+      temporal_scene_flow: 0.02
+      temporal_lifespan: 0.005
+      val_use_budget_mask: true
+      val_collect_budgeted_diagnostics: false
+      active_groups: [struct, render, temporal]
+      freeze_modules: [heads.head_sem, occ_sem_shortcut]

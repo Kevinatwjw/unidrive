@@ -1,0 +1,52 @@
+DATASET: 'Occ2LiDARDatasetNKSR'
+
+DATA_SPLIT: {
+    'train': train,
+    'test': val
+}
+
+DATA_PATH: "placeholder"
+split_root: "data/split"
+lidar_root: "data/nuscenes"
+occ_root: "data/nuscenes_occ"
+occ_anno_file: "data/split/nuScenes_occ2lidar_nksr.json"
+train_info: "data/infos/nuscenes_advanced_12Hz_infos_training_converted.pkl"
+val_info: "data/infos/nuscenes_advanced_12Hz_infos_validation_converted.pkl"
+POINT_CLOUD_RANGE: [-50.0, -50.0, -5.0, 50.0, 50.0, 3.0]
+GRID_SIZE: [200, 200, 16]
+VOXEL_SIZE: [0.5, 0.5, 0.5]
+# POINT_CLOUD_RANGE: [-40.0, -40.0, -1.0, 40.0, 40.0, 5.4]  # 注意 Z 轴也要改！
+# GRID_SIZE: [200, 200, 16]
+# VOXEL_SIZE: [0.4, 0.4, 0.4]  # 80m/200=0.4, 6.4m/16=0.4
+
+POINT_FEATURE_ENCODING: {
+    encoding_type: absolute_coordinates_encoding,
+    used_feature_list: ['x', 'y', 'z', 'intensity', 'time'],
+    src_feature_list: ['x', 'y', 'z', 'intensity', 'time'],
+}
+
+DATA_AUGMENTOR:
+    DISABLE_AUG_LIST: ['random_world_flip', 'random_world_rotation', 'random_world_scaling']
+    AUG_CONFIG_LIST:
+        - NAME: random_world_flip
+          ALONG_AXIS_LIST: ['x', 'y']
+
+        - NAME: random_world_rotation
+          WORLD_ROT_ANGLE: [-0.78539816, 0.78539816]
+
+        - NAME: random_world_scaling
+          WORLD_SCALE_RANGE: [0.95, 1.05]
+
+ 
+# DATA_PROCESSOR:
+#     - NAME: mask_points_and_boxes_outside_range
+#       REMOVE_OUTSIDE_BOXES: True
+
+#     - NAME: shuffle_points
+#       SHUFFLE_ENABLED: {
+#         'train': True,
+#         'test': False
+#       }
+
+#     - NAME: transform_points_to_voxels_placeholder
+#       VOXEL_SIZE: [0.2, 0.2, 0.2]
